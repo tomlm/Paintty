@@ -45,12 +45,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Consolonia\src\Consolonia\Consolonia.csproj" />
-    <ProjectReference Include="..\..\..\Consolonia\src\Consolonia.ManagedWindows\Consolonia.ManagedWindows.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Avalonia.Skia" Version="12.1.4" />
+    <PackageReference Include="Consolonia" Version="12.1.4.18" />
+    <PackageReference Include="Consolonia.Imaging" Version="12.1.4.18" />
+    <PackageReference Include="Consolonia.ManagedWindows" Version="12.1.4.18" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
   </ItemGroup>

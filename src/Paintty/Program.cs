@@ -16,6 +16,8 @@ public static class Program
             .UseSkia()
             .UseConsoloniaStorage()
             .UseConsolonia()
+            // Pixels through kitty graphics or sixel where the terminal has them, block glyphs elsewhere.
+            .UseConsoloniaImaging()
             .UseAutoDetectedConsole()
             .LogToException();
 }

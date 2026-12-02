@@ -16,10 +16,10 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore dependencies
-        run: dotnet restore src/Paintty-local.slnx
+        run: dotnet restore src/Paintty.slnx
 
       - name: Build
-        run: dotnet build src/Paintty-local.slnx -c Release --no-restore
+        run: dotnet build src/Paintty.slnx -c Release --no-restore
 
       - name: Determine prerelease version
         id: versioning
@@ -28,7 +28,7 @@ jobs:
           # Pack once into a throwaway folder so the packages themselves tell us
           # which ids and versions ship -- guessing from a .csproj picks up
           # demo and test projects that never pack.
-          dotnet pack src/Paintty-local.slnx -c Release --no-build -o probe-packages --property WarningLevel=0
+          dotnet pack src/Paintty.slnx -c Release --no-build -o probe-packages --property WarningLevel=0
           mapfile -t NUPKGS < <(find probe-packages -maxdepth 1 -name '*.nupkg' ! -name '*.symbols.nupkg' | sort)
           if [ ${#NUPKGS[@]} -eq 0 ]; then
             echo "::error::dotnet pack produced no packages; nothing to publish."
@@ -65,7 +65,7 @@ jobs:
 
       - name: dotnet pack
         run: |
-          dotnet pack src/Paintty-local.slnx -c Release -o packages --include-symbols --property WarningLevel=0 /p:Version=${{ steps.versioning.outputs.version }}
+          dotnet pack src/Paintty.slnx -c Release -o packages --include-symbols --property WarningLevel=0 /p:Version=${{ steps.versioning.outputs.version }}
 
       - name: Publish NuGet and symbols
         id: nuget-push

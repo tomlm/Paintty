@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Paintty-local.slnx
+    - name: Checkout
       uses: actions/checkout@v4
 
     - name: Setup .NET
@@ -28,10 +28,10 @@ jobs:
         dotnet-version: 10.0.x
 
     - name: Restore dependencies
-      run: dotnet restore src/Paintty-local.slnx
+      run: dotnet restore src/Paintty.slnx
 
     - name: Build
-      run: dotnet build --no-restore src/Paintty-local.slnx --property WarningLevel=0
+      run: dotnet build --no-restore src/Paintty.slnx --property WarningLevel=0
       
     - name: Test
-      run: dotnet test --no-build --verbosity normal src/Paintty-local.slnx
+      run: dotnet test --no-build --verbosity normal src/Paintty.slnx

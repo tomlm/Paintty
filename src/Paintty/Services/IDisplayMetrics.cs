@@ -1,3 +1,4 @@
+using Avalonia;
 using Consolonia;
 using Consolonia.Controls;
 using Consolonia.Core.Drawing.PixelBufferImplementation;
@@ -29,7 +30,8 @@ public sealed class ConsoleDisplayMetrics : IDisplayMetrics
         // the same choice Consolonia makes when it picks a bitmap renderer: kitty needs RGB colour
         string? protocol =
             console.Capabilities.HasFlag(ConsoleCapabilities.SupportsKittyGraphics) &&
-            ConsoloniaLifetime.ConsoleColorMode is RgbConsoleColorMode
+            Application.Current?.ApplicationLifetime is ConsoloniaLifetime { } lifetime &&
+            lifetime.IsRgbColorMode()
                 ? "Kitty graphics"
                 : console.Capabilities.HasFlag(ConsoleCapabilities.SupportsSixel)
                     ? "Sixel"
