@@ -11,8 +11,8 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Version>1.0.1</Version>
+    <AssemblyVersion>1.0.1.0</AssemblyVersion>
     <Description>A paint program for the terminal, in the spirit of Paint and Paint.NET.</Description>
     <Company>Iciclecreek</Company>
     <Authors>Tom Laird-McConnell</Authors>
@@ -30,8 +30,6 @@
          no other .pdb is published (see ExcludeSymbolsFromToolPackage). -->
     <DebugType>embedded</DebugType>
     <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
-    <!-- Consolonia is referenced from source (the bitmapstuff branch) until its bitmap and
-         pointer work ships, so a package built now would point at an unpublished Consolonia. -->
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <PackAsTool>true</PackAsTool>
     <PackageId>Paintty</PackageId>

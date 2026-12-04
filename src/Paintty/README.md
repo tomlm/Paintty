@@ -13,12 +13,8 @@ so it draws to the console.
 
 ## Building
 
-Consolonia is referenced **from source**, from a sibling checkout at `../../../Consolonia`
-(`S:\github\Consolonia`) on its `bitmapstuff` branch. That branch merges the pending Consolonia
-PRs this app depends on: Sixel/Kitty bitmap rendering (#636), drawing writeable bitmaps at any
-size (#690) and terminal pointer shapes (#692). Switch back to the `Consolonia` package once those
-ship. Until then `GeneratePackageOnBuild` is off, because a package would depend on unpublished
-Consolonia builds.
+Consolonia comes from the published NuGet packages (`Consolonia`, `Consolonia.Imaging`,
+`Consolonia.ManagedWindows`, and `Consolonia.NUnit` for the tests).
 
 ```
 dotnet run --project src/Paintty -- [image]
