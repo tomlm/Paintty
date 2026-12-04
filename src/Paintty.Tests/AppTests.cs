@@ -291,16 +291,32 @@ public class AppTests() : ConsoloniaAppTestBase<App>(new PixelBufferSize(120, 40
         return await Dispatcher.UIThread.InvokeAsync(() => UITest.PixelBuffer.PrintBuffer());
     }
 
+    /// <summary>
+    /// A dialog can take more than one frame to lay out and paint, so a single snapshot may catch
+    /// it half drawn. Keep re-reading the screen until it matches or the timeout passes.
+    /// </summary>
+    private async Task<string> WaitForScreenAsync(Func<string, bool> matches)
+    {
+        DateTime deadline = DateTime.UtcNow + TimeSpan.FromSeconds(5);
+        string screen = await ScreenAsync();
+        while (!matches(screen) && DateTime.UtcNow < deadline)
+        {
+            await Task.Delay(50);
+            screen = await ScreenAsync();
+        }
+        return screen;
+    }
+
     private async Task AssertScreenHas(params string[] texts)
     {
-        string screen = await ScreenAsync();
+        string screen = await WaitForScreenAsync(s => texts.All(s.Contains));
         foreach (string text in texts)
             Assert.That(screen, Does.Contain(text), $"'{text}' is not on screen:\n{screen}");
     }
 
     private async Task AssertScreenLacks(params string[] texts)
     {
-        string screen = await ScreenAsync();
+        string screen = await WaitForScreenAsync(s => !texts.Any(s.Contains));
         foreach (string text in texts)
             Assert.That(screen, Does.Not.Contain(text), $"'{text}' is still on screen:\n{screen}");
     }
